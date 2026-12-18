@@ -32,16 +32,20 @@ Client receives 200 / 429 / 503
 
 ## Try it
 
+**Live URL:** https://llm-gateway-jc2q.onrender.com
+
 ```bash
 # Valid request
-curl -X POST https://<your-render-url>/v1/chat/completions \
+curl -X POST https://llm-gateway-jc2q.onrender.com/v1/chat/completions \
   -H "Authorization: Bearer gw_<your-key>" \
   -H "Content-Type: application/json" \
   -d '{"model":"openrouter/free","messages":[{"role":"user","content":"Say hello in one word."}]}'
 
 # Check usage / budget
-curl "https://<your-render-url>/usage?key=gw_<your-key>"
+curl "https://llm-gateway-jc2q.onrender.com/usage?key=gw_<your-key>"
 ```
+
+![live curl test](./screenshots/Screenshot%202026-12-18%20175958.png)
 
 > Free Render web services spin down after 15 minutes of inactivity. The first request after idle may take ~1 minute to wake up.
 
