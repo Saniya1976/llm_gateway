@@ -771,6 +771,12 @@ function buildApp(pool: pg.Pool) {
     void reply.code(500).send({ error: "internal_error" });
   });
 
+  app.get("/", async () => ({
+    service: "rentok-llm-gateway",
+    status: "ok",
+    endpoints: ["/health", "/v1/chat/completions", "/usage"],
+  }));
+
   app.get("/health", async () => ({ status: "ok" }));
 
   app.get<{ Querystring: UsageQuery }>("/usage", async (request, reply) => {
